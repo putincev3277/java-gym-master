@@ -5,19 +5,25 @@ import java.util.Objects;
 public class TimeOfDay implements Comparable<TimeOfDay> {
 
     //часы (от 0 до 23)
-    private int hours;
+    private final int hours;
     //минуты (от 0 до 59)
-    private int minutes;
+    private final int minutes;
+
 
     public TimeOfDay(int hours, int minutes) {
+        if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+            throw new IllegalArgumentException("Некорректное время");
+        }
         this.hours = hours;
         this.minutes = minutes;
     }
 
     @Override
-    public int compareTo(TimeOfDay o) {
-        if (hours != o.hours) return hours - o.hours;
-        return minutes - o.minutes;
+    public int compareTo(TimeOfDay other) {
+        if (this.hours != other.hours) {
+            return this.hours - other.hours;
+        }
+        return this.minutes - other.minutes;
     }
 
     @Override
