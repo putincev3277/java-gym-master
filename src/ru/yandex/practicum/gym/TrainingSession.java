@@ -1,21 +1,43 @@
 package ru.yandex.practicum.gym;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class TrainingSession {
 
     //группа
-    private Group group;
+    private final Group group;
     //тренер
-    private Coach coach;
+    private final Coach coach;
     //день недели
-    private DayOfWeek dayOfWeek;
+    private final DayOfWeek dayOfWeek;
     //время начала занятия
-    private TimeOfDay timeOfDay;
+    private final TimeOfDay timeOfDay;
+    //список участников
+    private final List<Participant> participants = new ArrayList<>();
 
     public TrainingSession(Group group, Coach coach, DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         this.group = group;
         this.coach = coach;
         this.dayOfWeek = dayOfWeek;
         this.timeOfDay = timeOfDay;
+    }
+
+    // метод с проверкой соответствия возраста типу группы
+    public void addParticipant(Participant participant) {
+        // ИЗМЕНЕНО: берём категорию напрямую из объекта Participant
+        Age participantAgeCategory = participant.getCategory();
+        if (participantAgeCategory != group.getAge()) {
+            throw new IllegalArgumentException(
+                    "Участник возраста " + participant.getAge() +
+                            " не может быть добавлен в группу типа " + group.getAge()
+            );
+        }
+        participants.add(participant);
+    }
+
+    public List<Participant> getParticipants() {
+        return new ArrayList<>(participants);
     }
 
     public Group getGroup() {
